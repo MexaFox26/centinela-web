@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Solicitar Cotización | Centinela AI</title>
+    <link rel="icon" type="image/png" href="Logo Centinela.PNG">
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -17,21 +18,35 @@
         <div class="glass-box form-card reveal active">
             <div class="brand">CENTINEL<span>AI</span></div>
             <h2 class="section-title">Solicitud de Cotización</h2>
-            <p class="form-subtitle">Reciba una propuesta técnica personalizada vía WhatsApp.</p>
-            
+            <p class="form-subtitle">Registre su solicitud y reciba una propuesta técnica personalizada vía WhatsApp.</p>
+
+            <div id="formStatus" class="form-status" hidden></div>
+
             <form id="quoteForm">
                 <div class="input-group">
-                    <label><i class="fas fa-user-tie"></i> Nombre Completo</label>
+                    <label for="nombre"><i class="fas fa-user-tie"></i> Nombre Completo</label>
                     <input type="text" id="nombre" placeholder="Ej. Juan Pérez" required>
                 </div>
 
                 <div class="input-group">
-                    <label><i class="fas fa-industry"></i> Empresa</label>
+                    <label for="empresa"><i class="fas fa-industry"></i> Empresa</label>
                     <input type="text" id="empresa" placeholder="Nombre de su industria" required>
                 </div>
 
+                <div class="input-row">
+                    <div class="input-group">
+                        <label for="correo"><i class="fas fa-envelope"></i> Correo Electrónico</label>
+                        <input type="email" id="correo" placeholder="contacto@empresa.com" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="telefono"><i class="fas fa-phone"></i> Teléfono / WhatsApp</label>
+                        <input type="tel" id="telefono" placeholder="+52 220 000 0000">
+                    </div>
+                </div>
+
                 <div class="input-group">
-                    <label><i class="fas fa-shield-alt"></i> Plan de Interés</label>
+                    <label for="plan"><i class="fas fa-shield-alt"></i> Plan de Interés</label>
                     <select id="plan">
                         <option value="Vigilante (Software)">Vigilante (Solo Software)</option>
                         <option value="Comando (Integral)">Comando (Llave en mano)</option>
@@ -40,36 +55,98 @@
                 </div>
 
                 <div class="input-group">
-                    <label><i class="fas fa-comment-dots"></i> Mensaje / Requerimientos</label>
+                    <label for="mensaje"><i class="fas fa-comment-dots"></i> Mensaje / Requerimientos</label>
                     <textarea id="mensaje" rows="3" placeholder="Cuéntenos sobre su planta o necesidades específicas..."></textarea>
                 </div>
 
-                <button type="submit" class="p-btn quote-submit">
+                <button type="submit" id="quoteSubmitBtn" class="p-btn quote-submit">
                     ENVIAR SOLICITUD <i class="fab fa-whatsapp"></i>
                 </button>
             </form>
-            
+
             <a href="index.html" class="back-link">← Volver al inicio</a>
         </div>
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
     <script>
-        document.getElementById('quoteForm').addEventListener('submit', function(e) {
+        const quoteForm = document.getElementById('quoteForm');
+        const submitBtn = document.getElementById('quoteSubmitBtn');
+        const statusBox = document.getElementById('formStatus');
+
+        function mostrarEstado(tipo, mensaje) {
+            statusBox.className = `form-status ${tipo}`;
+            statusBox.innerHTML = mensaje;
+            statusBox.hidden = false;
+        }
+
+        quoteForm.addEventListener('submit', async function (e) {
             e.preventDefault();
-            const nombre = document.getElementById('nombre').value;
-            const empresa = document.getElementById('empresa').value;
+
+            const nombre = document.getElementById('nombre').value.trim();
+            const empresa = document.getElementById('empresa').value.trim();
+            const correo = document.getElementById('correo').value.trim();
+            const telefono = document.getElementById('telefono').value.trim();
             const plan = document.getElementById('plan').value;
-            const mensaje = document.getElementById('mensaje').value;
-            const telefono = "522204689180"; 
-            
-            const texto = `Hola Centinela AI, solicito una cotización:%0A%0A` +
-                          `*Nombre:* ${nombre}%0A` +
-                          `*Empresa:* ${empresa}%0A` +
-                          `*Plan:* ${plan}%0A` +
-                          `*Mensaje:* ${mensaje}`;
-            
-            const url = `https://wa.me/${telefono}?text=${texto}`;
+            const mensaje = document.getElementById('mensaje').value.trim();
+            const telefonoDestino = '522204689180';
+
+            const originalBtnHtml = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> REGISTRANDO...';
+
+            let guardadoEnBD = false;
+
+            if (window.CentinelaDB && window.CentinelaDB.isConfigured()) {
+                try {
+                    await window.CentinelaDB.crearCotizacion({
+                        nombre,
+                        empresa,
+                        correo,
+                        telefono,
+                        plan,
+                        mensaje
+                    });
+                    guardadoEnBD = true;
+                    mostrarEstado(
+                        'success',
+                        '<i class="fas fa-check-circle"></i> ¡Solicitud guardada correctamente! Abriendo WhatsApp...'
+                    );
+                } catch (err) {
+                    console.error('Error al guardar cotización en Supabase:', err);
+                    mostrarEstado(
+                        'warning',
+                        '<i class="fas fa-exclamation-triangle"></i> No se pudo registrar en la base de datos, pero puedes enviar tu mensaje por WhatsApp.'
+                    );
+                }
+            } else {
+                mostrarEstado(
+                    'info',
+                    '<i class="fas fa-info-circle"></i> Base de datos aún sin configurar en <code>supabase-config.js</code>. Continuando hacia WhatsApp...'
+                );
+            }
+
+            const texto = [
+                'Hola Centinela AI, solicito una cotización:',
+                '',
+                `*Nombre:* ${nombre}`,
+                `*Empresa:* ${empresa}`,
+                `*Correo:* ${correo}`,
+                telefono ? `*Teléfono:* ${telefono}` : null,
+                `*Plan:* ${plan}`,
+                mensaje ? `*Mensaje:* ${mensaje}` : null
+            ].filter(Boolean).join('\n');
+
+            const url = `https://wa.me/${telefonoDestino}?text=${encodeURIComponent(texto)}`;
             window.open(url, '_blank');
+
+            if (guardadoEnBD) {
+                quoteForm.reset();
+            }
+
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnHtml;
         });
     </script>
 </body>

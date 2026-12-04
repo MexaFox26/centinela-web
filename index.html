@@ -218,7 +218,7 @@
                 </p>
             </div>
 
-            <div class="pricing-wrapper">
+            <div class="pricing-wrapper" id="pricing-wrapper">
     <div class="text-box glass-box p-card">
         <h3>PAQUETE VIGILANTE</h3>
         <p class="p-desc">Software & Inteligencia Artificial</p>
@@ -315,7 +315,7 @@
             </div>
         </div>
         <div class="footer-bottom">
-            <p>&copy; 2026 Centinela AI. Tehuacán, Puebla.</p>
+            <p>&copy; 2026 Centinela AI. Tehuacán, Puebla. | <a href="admin.html" class="admin-footer-link"><i class="fas fa-lock"></i> Panel Admin</a></p>
             <p class="dev-credits">Desarrollado por: Jose Maria Castilla Balderas, Marco Antonio Rivera Del Angel, Victor Hugo Nieto Morales, Juan Carlos Fierro Camarillo y Martha Alejandra Brenes Esparragoza.</p>
         </div>
     </footer>
@@ -356,6 +356,50 @@
     },
     "retina_detect": true
   });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script>
+    (async function sincronizarPlanesDesdeBD() {
+        if (!window.CentinelaDB || !window.CentinelaDB.isConfigured()) return;
+        try {
+            const planes = await window.CentinelaDB.getPlanes();
+            if (!planes.length) return;
+            const wrapper = document.getElementById('pricing-wrapper');
+            if (!wrapper) return;
+
+            const esc = (str) => String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+
+            wrapper.innerHTML = planes.map((plan) => {
+                const precio = Number(plan.precio_mxn).toLocaleString('es-MX', {
+                    minimumFractionDigits: 0,
+                    maximumFractionDigits: 2
+                });
+                const features = Array.isArray(plan.caracteristicas) ? plan.caracteristicas : [];
+                const featuresHtml = features.map((f, idx) => {
+                    const icon = plan.destacado && idx === 0 ? 'fa-plus-circle' : 'fa-check';
+                    return `<li><i class="fas ${icon}"></i> ${esc(f)}</li>`;
+                }).join('');
+
+                return `
+                    <div class="text-box glass-box p-card${plan.destacado ? ' pro' : ''}">
+                        ${plan.badge ? `<div class="badge">${esc(plan.badge)}</div>` : ''}
+                        <h3>${esc(plan.nombre)}</h3>
+                        <p class="p-desc">${esc(plan.subtitulo)}</p>
+                        <div class="p-price">$${precio}<span>MXN</span></div>
+                        <ul class="p-features">${featuresHtml}</ul>
+                        <a href="pago.html?plan=${encodeURIComponent(plan.slug)}" class="p-btn">Adquirir Plan</a>
+                    </div>
+                `;
+            }).join('');
+        } catch (err) {
+            console.warn('Mostrando planes estáticos por defecto:', err.message);
+        }
+    })();
 </script>
 </body>
 </html>

@@ -43,8 +43,8 @@ body {
 }
 
 /* --- NAVEGACIÓN --- */
-nav {
-    position: fixed; width: 100%; padding: 15px 5%;
+.site-header nav {
+    position: fixed; top: 0; left: 0; width: 100%; padding: 15px 5%;
     background: rgba(0,0,0,0.95); z-index: 1000;
     border-bottom: 1px solid #222;
 }
@@ -1699,12 +1699,12 @@ body::after {
 
 .admin-shell {
     flex: 1;
-    padding-top: 72px;
+    padding-top: 68px;
 }
 
 .admin-topbar {
     position: sticky;
-    top: 72px;
+    top: 68px;
     z-index: 90;
 }
 

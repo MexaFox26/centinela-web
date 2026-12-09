@@ -14,279 +14,132 @@
     <div class="glow-bg"></div>
     <div class="data-particles"></div>
 
-    <div class="container">
-        <div class="checkout-wrapper reveal active">
+    <!-- Plantilla reutilizable: Encabezado + Navegación -->
+    <div id="app-header"></div>
 
-            <div class="order-summary glass-box highlight-border">
-                <div class="brand">CENTINELA<span>AI</span></div>
-                <h2 class="checkout-title">Resumen de Adquisición</h2>
+    <main class="payment-main">
+        <div class="container">
+            <div class="checkout-wrapper reveal active">
 
-                <div class="plan-details-box">
-                    <div class="plan-info">
-                        <span class="plan-badge">SISTEMA ACTIVO</span>
-                        <p class="label">Plan Seleccionado</p>
-                        <h3 id="selected-plan-name">Cargando...</h3>
+                <div class="order-summary glass-box highlight-border">
+                    <div class="brand">CENTINELA<span>AI</span></div>
+                    <h1 class="checkout-title">Resumen de Adquisición</h1>
+
+                    <div class="plan-details-box">
+                        <div class="plan-info">
+                            <span class="plan-badge">SISTEMA ACTIVO</span>
+                            <p class="label">Plan Seleccionado</p>
+                            <h3 id="selected-plan-name">Cargando...</h3>
+                        </div>
+                        <div class="plan-price">
+                            <p class="label">Total a Pagar</p>
+                            <h3 id="selected-plan-price" class="glow-text">$0.00 <span>MXN</span></h3>
+                        </div>
                     </div>
-                    <div class="plan-price">
-                        <p class="label">Total a Pagar</p>
-                        <h3 id="selected-plan-price" class="glow-text">$0.00 <span>MXN</span></h3>
+
+                    <ul class="benefit-list">
+                        <li><i class="fas fa-check-circle"></i> Licencia de IA Perpetua</li>
+                        <li><i class="fas fa-microchip"></i> Procesamiento Edge local</li>
+                        <li><i class="fas fa-shield-alt"></i> Garantía de implementación</li>
+                        <li><i class="fas fa-file-contract"></i> Cumplimiento NOM-017</li>
+                    </ul>
+
+                    <div class="secure-badge">
+                        <i class="fas fa-lock"></i>
+                        <p>Pago encriptado de grado industrial (SSL). No almacenamos datos sensibles de tu tarjeta.</p>
                     </div>
                 </div>
 
-                <ul class="benefit-list">
-                    <li><i class="fas fa-check-circle"></i> Licencia de IA Perpetua</li>
-                    <li><i class="fas fa-microchip"></i> Procesamiento Edge local</li>
-                    <li><i class="fas fa-shield-alt"></i> Garantía de implementación</li>
-                    <li><i class="fas fa-file-contract"></i> Cumplimiento NOM-017</li>
-                </ul>
+                <div class="payment-form-container glass-box">
+                    <h2 class="form-title">Detalles de Facturación</h2>
 
-                <div class="secure-badge">
-                    <i class="fas fa-lock"></i>
-                    <p>Pago encriptado de grado industrial (SSL). No almacenamos datos sensibles de tu tarjeta.</p>
+                    <div id="payment-status" class="form-status" hidden></div>
+
+                    <!-- novalidate: validación completa controlada por modelos/Validador.js -->
+                    <form id="payment-form" novalidate>
+                        <div class="input-group">
+                            <label for="razon_social"><i class="fas fa-building"></i> Razón Social / Empresa *</label>
+                            <input type="text" id="razon_social" name="razon_social" placeholder="Ej. Industria Manufacturera S.A." maxlength="120">
+                            <span class="error" id="error-razon_social"></span>
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="rfc"><i class="fas fa-id-card"></i> RFC *</label>
+                                <input type="text" id="rfc" name="rfc" placeholder="ABC123456XYZ" maxlength="13" style="text-transform: uppercase;">
+                                <span class="error" id="error-rfc"></span>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="telefono"><i class="fas fa-phone"></i> Teléfono *</label>
+                                <input type="tel" id="telefono" name="telefono" placeholder="+52 220 468 9180" maxlength="20">
+                                <span class="error" id="error-telefono"></span>
+                            </div>
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="correo"><i class="fas fa-envelope"></i> Correo de Facturación *</label>
+                                <input type="email" id="correo" name="correo" placeholder="facturacion@empresa.com" maxlength="120">
+                                <span class="error" id="error-correo"></span>
+                            </div>
+
+                            <div class="input-group">
+                                <label for="fecha_instalacion"><i class="fas fa-calendar-check"></i> Fecha de Instalación *</label>
+                                <input type="date" id="fecha_instalacion" name="fecha_instalacion">
+                                <span class="error" id="error-fecha_instalacion"></span>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="card_num"><i class="fas fa-credit-card"></i> Datos de la Tarjeta *</label>
+                            <input type="text" id="card_num" name="card_num" placeholder="0000 0000 0000 0000" maxlength="19" autocomplete="off">
+                            <span class="error" id="error-card_num"></span>
+                        </div>
+
+                        <div class="input-row">
+                            <div class="input-group">
+                                <label for="card_exp">Vencimiento (MM/AA) *</label>
+                                <input type="text" id="card_exp" name="card_exp" placeholder="MM/AA" maxlength="5" autocomplete="off">
+                                <span class="error" id="error-card_exp"></span>
+                            </div>
+                            <div class="input-group">
+                                <label for="card_cvv">CVV *</label>
+                                <input type="password" id="card_cvv" name="card_cvv" placeholder="***" maxlength="4" autocomplete="off">
+                                <span class="error" id="error-card_cvv"></span>
+                            </div>
+                        </div>
+
+                        <p class="security-note">
+                            <i class="fas fa-shield-halved"></i> Por seguridad, el número completo de tarjeta, vencimiento y CVV nunca se guardan en la base de datos.
+                        </p>
+
+                        <button type="submit" id="payment-submit-btn" class="p-btn submit-btn">
+                            CONFIRMAR TRANSACCIÓN <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </form>
+
+                    <div id="order-confirmation" class="order-confirmation" hidden>
+                        <div class="confirmation-icon"><i class="fas fa-check-circle"></i></div>
+                        <h3>¡Orden Registrada!</h3>
+                        <p class="confirmation-sub">Tu solicitud de adquisición fue almacenada correctamente en Centinela AI.</p>
+                        <div class="confirmation-details" id="confirmation-details"></div>
+                        <a id="confirmation-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="p-btn submit-btn" style="margin-top: 15px;">
+                            CONFIRMAR POR WHATSAPP <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+
+                    <a href="index.html?ruta=inicio" class="back-link">← Cancelar y volver al inicio</a>
                 </div>
-            </div>
-
-            <div class="payment-form-container glass-box">
-                <h2 class="form-title">Detalles de Facturación</h2>
-
-                <div id="payment-status" class="form-status" hidden></div>
-
-                <form id="payment-form">
-                    <div class="input-group">
-                        <label for="razon-social"><i class="fas fa-building"></i> Razón Social / Empresa</label>
-                        <input type="text" id="razon-social" placeholder="Ej. Industria Manufacturera S.A." required>
-                    </div>
-
-                    <div class="input-row">
-                        <div class="input-group">
-                            <label for="rfc"><i class="fas fa-id-card"></i> RFC</label>
-                            <input type="text" id="rfc" placeholder="ABC123456XYZ" maxlength="13" style="text-transform: uppercase;" required>
-                        </div>
-
-                        <div class="input-group">
-                            <label for="telefono"><i class="fas fa-phone"></i> Teléfono</label>
-                            <input type="tel" id="telefono" placeholder="+52 220 000 0000">
-                        </div>
-                    </div>
-
-                    <div class="input-group">
-                        <label for="correo"><i class="fas fa-envelope"></i> Correo de Facturación</label>
-                        <input type="email" id="correo" placeholder="facturacion@empresa.com" required>
-                    </div>
-
-                    <div class="input-group">
-                        <label for="card-num"><i class="fas fa-credit-card"></i> Datos de la Tarjeta</label>
-                        <input type="text" id="card-num" placeholder="0000 0000 0000 0000" maxlength="19" autocomplete="off" required>
-                    </div>
-
-                    <div class="input-row">
-                        <div class="input-group">
-                            <label for="card-exp">Vencimiento</label>
-                            <input type="text" id="card-exp" placeholder="MM/AA" maxlength="5" autocomplete="off" required>
-                        </div>
-                        <div class="input-group">
-                            <label for="card-cvv">CVV</label>
-                            <input type="password" id="card-cvv" placeholder="***" maxlength="4" autocomplete="off" required>
-                        </div>
-                    </div>
-
-                    <p class="security-note">
-                        <i class="fas fa-shield-halved"></i> Por seguridad, el número completo de tarjeta, vencimiento y CVV nunca se guardan en la base de datos.
-                    </p>
-
-                    <button type="submit" id="payment-submit-btn" class="p-btn submit-btn">
-                        CONFIRMAR TRANSACCIÓN <i class="fas fa-arrow-right"></i>
-                    </button>
-                </form>
-
-                <div id="order-confirmation" class="order-confirmation" hidden>
-                    <div class="confirmation-icon"><i class="fas fa-check-circle"></i></div>
-                    <h3>¡Orden Registrada!</h3>
-                    <p class="confirmation-sub">Tu solicitud de adquisición fue almacenada correctamente en Centinela AI.</p>
-                    <div class="confirmation-details" id="confirmation-details"></div>
-                    <a id="confirmation-wa-btn" href="#" target="_blank" class="p-btn submit-btn" style="margin-top: 15px;">
-                        CONFIRMAR POR WHATSAPP <i class="fab fa-whatsapp"></i>
-                    </a>
-                </div>
-
-                <a href="index.html" class="back-link">← Cancelar y volver al inicio</a>
             </div>
         </div>
-    </div>
+    </main>
 
+    <!-- Plantilla reutilizable: Pie de página con año dinámico -->
+    <div id="app-footer"></div>
+
+    <!-- SDK de Supabase + Controlador MVC -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-config.js"></script>
-    <script>
-        const PLANES_FALLBACK = {
-            Vigilante: { slug: 'Vigilante', nombre: 'Paquete Vigilante', precio_mxn: 19000 },
-            Comando: { slug: 'Comando', nombre: 'Paquete Comando', precio_mxn: 23799 }
-        };
-
-        const params = new URLSearchParams(window.location.search);
-        const planParam = params.get('plan') === 'Comando' ? 'Comando' : 'Vigilante';
-
-        let planActivo = PLANES_FALLBACK[planParam];
-
-        const planNameEl = document.getElementById('selected-plan-name');
-        const planPriceEl = document.getElementById('selected-plan-price');
-        const paymentForm = document.getElementById('payment-form');
-        const submitBtn = document.getElementById('payment-submit-btn');
-        const statusBox = document.getElementById('payment-status');
-        const confirmationBox = document.getElementById('order-confirmation');
-        const confirmationDetails = document.getElementById('confirmation-details');
-        const confirmationWaBtn = document.getElementById('confirmation-wa-btn');
-
-        function formatearMXN(monto) {
-            return Number(monto).toLocaleString('es-MX', {
-                minimumFractionDigits: 0,
-                maximumFractionDigits: 2
-            });
-        }
-
-        function pintarPlan(plan) {
-            planNameEl.innerText = plan.nombre;
-            planPriceEl.innerHTML = `$${formatearMXN(plan.precio_mxn)} <span>MXN</span>`;
-        }
-
-        function mostrarEstado(tipo, mensaje) {
-            statusBox.className = `form-status ${tipo}`;
-            statusBox.innerHTML = mensaje;
-            statusBox.hidden = false;
-        }
-
-        // Mostrar inmediatamente el fallback y actualizar desde Supabase si está configurado
-        pintarPlan(planActivo);
-
-        (async function cargarPlanDesdeBD() {
-            if (!window.CentinelaDB || !window.CentinelaDB.isConfigured()) return;
-            try {
-                const planBD = await window.CentinelaDB.getPlanPorSlug(planParam);
-                if (planBD) {
-                    planActivo = {
-                        slug: planBD.slug,
-                        nombre: planBD.nombre,
-                        precio_mxn: Number(planBD.precio_mxn)
-                    };
-                    pintarPlan(planActivo);
-                }
-            } catch (err) {
-                console.warn('Usando precios locales por defecto:', err.message);
-            }
-        })();
-
-        // Formateadores de campos
-        document.getElementById('card-num').addEventListener('input', function (e) {
-            e.target.value = e.target.value.replace(/[^\d]/g, '').slice(0, 16).replace(/(.{4})/g, '$1 ').trim();
-        });
-
-        document.getElementById('card-exp').addEventListener('input', function (e) {
-            let digits = e.target.value.replace(/[^\d]/g, '').slice(0, 4);
-            if (digits.length >= 3) {
-                digits = digits.slice(0, 2) + '/' + digits.slice(2);
-            }
-            e.target.value = digits;
-        });
-
-        document.getElementById('rfc').addEventListener('input', function (e) {
-            e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9&Ñ]/g, '').slice(0, 13);
-        });
-
-        // Envío del formulario y guardado seguro en Supabase
-        paymentForm.addEventListener('submit', async function (e) {
-            e.preventDefault();
-            statusBox.hidden = true;
-
-            const razonSocial = document.getElementById('razon-social').value.trim();
-            const rfc = document.getElementById('rfc').value.trim().toUpperCase();
-            const correo = document.getElementById('correo').value.trim();
-            const telefono = document.getElementById('telefono').value.trim();
-            const cardDigits = document.getElementById('card-num').value.replace(/\D/g, '');
-            const cardExp = document.getElementById('card-exp').value.trim();
-            const cardCvv = document.getElementById('card-cvv').value.replace(/\D/g, '');
-
-            if (rfc.length < 12 || rfc.length > 13) {
-                mostrarEstado('error', '<i class="fas fa-times-circle"></i> El RFC debe tener 12 (persona moral) o 13 caracteres (persona física).');
-                return;
-            }
-
-            if (cardDigits.length < 16) {
-                mostrarEstado('error', '<i class="fas fa-times-circle"></i> Ingresa los 16 dígitos de la tarjeta.');
-                return;
-            }
-
-            if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(cardExp)) {
-                mostrarEstado('error', '<i class="fas fa-times-circle"></i> Ingresa una fecha de vencimiento válida (MM/AA).');
-                return;
-            }
-
-            if (cardCvv.length < 3) {
-                mostrarEstado('error', '<i class="fas fa-times-circle"></i> Ingresa un CVV válido de 3 o 4 dígitos.');
-                return;
-            }
-
-            if (!window.CentinelaDB || !window.CentinelaDB.isConfigured()) {
-                mostrarEstado(
-                    'warning',
-                    '<i class="fas fa-exclamation-triangle"></i> Configura <code>SUPABASE_URL</code> y <code>SUPABASE_ANON_KEY</code> en <code>supabase-config.js</code> para guardar pedidos en tu base de datos.'
-                );
-                return;
-            }
-
-            const originalBtnHtml = submitBtn.innerHTML;
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> PROCESANDO ORDEN...';
-
-            try {
-                // Solo extraemos los últimos 4 dígitos; jamás enviamos tarjeta completa, vencimiento ni CVV
-                const ultimos4 = cardDigits.slice(-4);
-
-                const pedido = await window.CentinelaDB.crearPedido({
-                    razon_social: razonSocial,
-                    rfc,
-                    correo,
-                    telefono,
-                    plan_slug: planActivo.slug,
-                    plan_nombre: planActivo.nombre,
-                    monto_mxn: planActivo.precio_mxn,
-                    ultimos_4_digitos: ultimos4
-                });
-
-                // Limpiar inmediatamente campos sensibles de tarjeta
-                document.getElementById('card-num').value = '';
-                document.getElementById('card-exp').value = '';
-                document.getElementById('card-cvv').value = '';
-
-                paymentForm.hidden = true;
-                confirmationDetails.innerHTML = `
-                    <p><strong>Folio:</strong> <span>${pedido.folio}</span></p>
-                    <p><strong>Razón Social:</strong> <span>${pedido.razon_social}</span></p>
-                    <p><strong>RFC:</strong> <span>${pedido.rfc}</span></p>
-                    <p><strong>Plan:</strong> <span>${pedido.plan_nombre}</span></p>
-                    <p><strong>Total:</strong> <span>$${formatearMXN(pedido.monto_mxn)} MXN</span></p>
-                    <p><strong>Tarjeta terminación:</strong> <span>•••• ${pedido.ultimos_4_digitos}</span></p>
-                    <p><strong>Estado:</strong> <span class="badge-pending">PENDIENTE DE VALIDACIÓN</span></p>
-                `;
-
-                const textoWa = `Hola Centinela AI, acabo de registrar mi orden de adquisición:%0A%0A` +
-                    `*Folio:* ${encodeURIComponent(pedido.folio)}%0A` +
-                    `*Razón Social:* ${encodeURIComponent(pedido.razon_social)}%0A` +
-                    `*RFC:* ${encodeURIComponent(pedido.rfc)}%0A` +
-                    `*Plan:* ${encodeURIComponent(pedido.plan_nombre)}%0A` +
-                    `*Total:* $${encodeURIComponent(formatearMXN(pedido.monto_mxn))} MXN`;
-                confirmationWaBtn.href = `https://wa.me/522204689180?text=${textoWa}`;
-
-                confirmationBox.hidden = false;
-            } catch (err) {
-                console.error('Error al registrar pedido:', err);
-                mostrarEstado(
-                    'error',
-                    `<i class="fas fa-times-circle"></i> Ocurrió un error al guardar la orden: ${err.message || 'Intenta nuevamente.'}`
-                );
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = originalBtnHtml;
-            }
-        });
-    </script>
+    <script type="module" src="controladores/PagoController.js"></script>
 </body>
 </html>

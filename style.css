@@ -1649,3 +1649,446 @@ body::after {
     color: #ef4444;
     border-color: #ef4444;
 }
+
+.icon-btn.edit:hover {
+    color: var(--cyan);
+    border-color: var(--cyan);
+}
+
+/* ============================================================================
+   PLANTILLA GLOBAL (ENCABEZADO / PIE) Y AJUSTES DE LAYOUT POR VISTA
+   ============================================================================ */
+.brand-link {
+    color: #fff;
+    text-decoration: none;
+}
+
+.nav-links a.nav-link-active {
+    color: var(--cyan);
+    font-weight: 700;
+    text-shadow: 0 0 8px var(--blue-glow);
+}
+
+.cotizar-page .quote-container {
+    padding-top: 110px;
+}
+
+.payment-page {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 0;
+}
+
+.payment-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    padding: 95px 0 40px;
+}
+
+.admin-page {
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-auth-wrapper {
+    flex: 1;
+    padding-top: 110px;
+}
+
+.admin-shell {
+    flex: 1;
+    padding-top: 72px;
+}
+
+.admin-topbar {
+    position: sticky;
+    top: 72px;
+    z-index: 90;
+}
+
+/* ============================================================================
+   VALIDACIÓN DE FORMULARIOS (novalidate + <span class="error">)
+   ============================================================================ */
+.input-group input,
+.input-group select,
+.input-group textarea {
+    margin-bottom: 6px !important;
+}
+
+.input-group {
+    margin-bottom: 16px;
+}
+
+.input-invalido {
+    border-color: #ef4444 !important;
+    background: rgba(239, 68, 68, 0.08) !important;
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.25) !important;
+}
+
+span.error {
+    display: block;
+    min-height: 16px;
+    font-size: 0.82rem;
+    color: #fca5a5;
+    line-height: 1.3;
+}
+
+span.error:empty {
+    min-height: 0;
+}
+
+.field-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.char-counter {
+    color: #8ba5ad;
+    font-size: 0.78rem;
+    white-space: nowrap;
+}
+
+.cotizar-page input[type="date"],
+.payment-page input[type="date"] {
+    color-scheme: dark;
+}
+
+/* ============================================================================
+   ESTADOS DINÁMICOS DE REGISTROS (admin.html / pago.html)
+   ============================================================================ */
+.estado-badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    white-space: nowrap;
+}
+
+.estado-pendiente {
+    background: rgba(250, 204, 21, 0.16);
+    color: #fde047;
+    border: 1px solid rgba(250, 204, 21, 0.5);
+}
+
+.estado-realizada {
+    background: rgba(34, 197, 94, 0.16);
+    color: #86efac;
+    border: 1px solid rgba(34, 197, 94, 0.5);
+}
+
+.estado-pagada {
+    background: rgba(16, 185, 129, 0.2);
+    color: #6ee7b7;
+    border: 1px solid rgba(16, 185, 129, 0.6);
+}
+
+.estado-cancelada {
+    background: rgba(239, 68, 68, 0.16);
+    color: #fca5a5;
+    border: 1px solid rgba(239, 68, 68, 0.55);
+}
+
+.row-estado-pendiente td:first-child {
+    border-left: 3px solid #facc15;
+}
+
+.row-estado-realizada td:first-child,
+.row-estado-pagada td:first-child {
+    border-left: 3px solid #22c55e;
+}
+
+.row-estado-cancelada td:first-child {
+    border-left: 3px solid #ef4444;
+}
+
+/* ============================================================================
+   BARRA DE FILTROS GET (?estado=), BUSCADOR GET (?q=) Y ALERTAS CONDICIONALES
+   ============================================================================ */
+.admin-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 18px 22px !important;
+    margin-bottom: 16px;
+}
+
+.toolbar-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.toolbar-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.72rem;
+    color: #9fb8c0;
+    text-transform: uppercase;
+}
+
+.filter-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filter-pill {
+    text-decoration: none;
+    color: #cde7ee;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(0, 242, 255, 0.22);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.filter-pill:hover,
+.filter-pill.active {
+    background: var(--cyan);
+    color: #020202;
+    border-color: var(--cyan);
+    box-shadow: 0 0 12px var(--blue-glow);
+}
+
+.admin-search-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.search-input-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-input-wrap i {
+    position: absolute;
+    left: 12px;
+    color: var(--cyan);
+    font-size: 0.85rem;
+    pointer-events: none;
+}
+
+.search-input-wrap input {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(0, 242, 255, 0.25);
+    color: #fff;
+    padding: 8px 12px 8px 34px;
+    border-radius: 3px;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 0.92rem;
+    min-width: 240px;
+}
+
+.admin-alert-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 14px 18px;
+    border-radius: 4px;
+    margin-bottom: 18px;
+    font-size: 0.94rem;
+}
+
+.admin-alert-banner.alerta-ok {
+    background: rgba(34, 197, 94, 0.12);
+    border: 1px solid rgba(34, 197, 94, 0.5);
+    color: #bbf7d0;
+}
+
+.admin-alert-banner.alerta-info {
+    background: rgba(0, 242, 255, 0.09);
+    border: 1px solid rgba(0, 242, 255, 0.35);
+    color: #d9fbff;
+}
+
+.admin-alert-banner.alerta-urgente {
+    background: rgba(239, 68, 68, 0.15);
+    border: 1px solid rgba(239, 68, 68, 0.65);
+    color: #fecaca;
+    box-shadow: 0 0 18px rgba(239, 68, 68, 0.18);
+}
+
+.alert-banner-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.alert-banner-stats {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.85rem;
+}
+
+.counter-chip {
+    background: rgba(0, 0, 0, 0.35);
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.counter-meta code {
+    background: rgba(0, 0, 0, 0.45);
+    padding: 2px 6px;
+    border-radius: 3px;
+    color: var(--cyan);
+}
+
+/* ============================================================================
+   MODAL DE EDICIÓN (admin.html)
+   ============================================================================ */
+.admin-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 8, 12, 0.82);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 2000;
+}
+
+.admin-modal-card {
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.admin-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(0, 242, 255, 0.2);
+}
+
+.admin-modal-header h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.05rem;
+    color: var(--cyan);
+}
+
+.admin-modal-card textarea {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(0, 242, 255, 0.18);
+    color: #fff;
+    padding: 12px;
+    font-family: 'Rajdhani', sans-serif;
+    border-radius: 2px;
+}
+
+.admin-modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+/* ============================================================================
+   PÁGINA PERSONALIZADA 404 (404.html)
+   ============================================================================ */
+.error-404-page {
+    background: #010a0c;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.error-404-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 120px 20px 60px;
+}
+
+.error-404-card {
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+    padding: 46px 34px !important;
+}
+
+.error-404-icon {
+    font-size: 2.8rem;
+    color: var(--cyan);
+    margin-bottom: 12px;
+    text-shadow: 0 0 20px var(--blue-glow);
+}
+
+.error-404-tag {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    color: #facc15;
+    margin-bottom: 8px;
+}
+
+.error-404-code {
+    font-size: 4.5rem !important;
+    color: var(--cyan);
+    text-shadow: 0 0 25px var(--blue-glow);
+    margin-bottom: 8px;
+}
+
+.error-404-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.25rem;
+    margin-bottom: 12px;
+}
+
+.error-404-desc {
+    color: #b7ccd2;
+    margin-bottom: 16px;
+    font-size: 1rem;
+}
+
+.error-404-path {
+    background: rgba(0, 242, 255, 0.06);
+    border: 1px solid rgba(0, 242, 255, 0.2);
+    padding: 10px 14px;
+    border-radius: 4px;
+    margin-bottom: 24px;
+    color: #9fb8c0;
+    font-size: 0.88rem;
+    word-break: break-all;
+}
+
+.error-404-path span {
+    color: var(--cyan);
+}
+
+.error-404-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+.error-404-sec-btn {
+    padding: 14px 18px;
+    font-size: 0.82rem;
+}

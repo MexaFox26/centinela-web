@@ -3,11 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Centinela</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    
+    <title>Centinela AI | Visión Artificial Industrial</title>
     <link rel="icon" type="image/png" href="Logo Centinela.PNG">
-    
     <link rel="stylesheet" href="style.css">
     <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -18,21 +15,10 @@
         <div class="overlay-grid"></div>
     </div>
 
-    <nav>
-        <div class="nav-container">
-            <div class="brand">CENTINEL<span>AI</span></div>
-            <ul class="nav-links">
-                <li><a href="#inicio">Home</a></li>
-                <li><a href="#impacto">Impacto</a></li>
-                <li><a href="#tecnologia">Tecnología</a></li>
-                <li><a href="#precios">Soluciones</a></li>
-                <li><a href="#equipo">Team</a></li>
-            </ul>
-            <a href="cotizar.html" class="nav-cta">Cotizar Ahora</a>
-        </div>
-    </nav>
+    <!-- Plantilla reutilizable: Encabezado + Navegación -->
+    <div id="app-header"></div>
 
-    <header id="inicio" class="hero">
+    <section id="inicio" class="hero">
         <div class="hero-content">
             <div class="logo-wrapper">
                 <img src="Logo Centinela.PNG" alt="Centinela Logo" class="main-logo float-anim">
@@ -42,9 +28,9 @@
                 <p class="slogan-hero">| VISIÓN ARTIFICIAL AL SERVICIO DE LA SEGURIDAD |</p>
                 <p>Protección inteligente mediante <strong>IA Local</strong>. Optimizamos la seguridad operativa de su industria en tiempo real.</p>
             </div>
-           
         </div>
-    </header>
+    </section>
+
     <section id="concepto" class="section reveal">
         <div class="container">
             <div class="concept-grid">
@@ -174,7 +160,7 @@
     <section id="pruebas" class="section reveal active">
         <div class="container">
             <h2 class="section-title">Evidencia y Prueba</h2>
-            
+
             <div class="evidence-grid">
                 <div class="evidence-card glass-box highlight-border">
                     <div class="evidence-image-container">
@@ -208,198 +194,97 @@
     <section id="precios" class="section reveal">
         <div class="container">
             <h2 class="section-title">Soluciones de Negocio</h2>
-            
+
             <div class="solution-intro glass-box">
                 <div class="intro-accent"></div>
                 <p class="main-statement">
-                    Nuestra solución consiste en un <span>programa inteligente de Visión Artificial</span> 
-                    que permite monitorear el equipo de protección de forma 
+                    Nuestra solución consiste en un <span>programa inteligente de Visión Artificial</span>
+                    que permite monitorear el equipo de protección de forma
                     <span>interactiva y automática</span> utilizando cámaras locales.
                 </p>
             </div>
 
             <div class="pricing-wrapper" id="pricing-wrapper">
-    <div class="text-box glass-box p-card">
-        <h3>PAQUETE VIGILANTE</h3>
-        <p class="p-desc">Software & Inteligencia Artificial</p>
-        <div class="p-price">$19,000<span>MXN</span></div>
-        <ul class="p-features">
-            <li><i class="fas fa-check"></i> Licencia para todas las cámaras del cliente</li>
-            <li><i class="fas fa-check"></i> Configuración inicial</li>
-            <li><i class="fas fa-check"></i> Implementación del modelo de Inteligencia Artificial</li>
-            <li><i class="fas fa-check"></i> Soporte técnico en línea durante 3 meses</li>
-        </ul>
-        <a href="pago.html?plan=Vigilante" class="p-btn">Adquirir Plan</a>
-    </div>
+                <div class="text-box glass-box p-card">
+                    <h3>PAQUETE VIGILANTE</h3>
+                    <p class="p-desc">Software &amp; Inteligencia Artificial</p>
+                    <div class="p-price">$19,000<span>MXN</span></div>
+                    <ul class="p-features">
+                        <li><i class="fas fa-check"></i> Licencia para todas las cámaras del cliente</li>
+                        <li><i class="fas fa-check"></i> Configuración inicial</li>
+                        <li><i class="fas fa-check"></i> Implementación del modelo de Inteligencia Artificial</li>
+                        <li><i class="fas fa-check"></i> Soporte técnico en línea durante 3 meses</li>
+                    </ul>
+                    <a href="index.html?ruta=pago&plan=Vigilante" class="p-btn">Adquirir Plan</a>
+                </div>
 
-    <div class="text-box glass-box p-card pro">
-        <div class="badge">Nivel Comando</div>
-        <h3>PAQUETE COMANDO</h3>
-        <p class="p-desc">Sistema Integral Llave en Mano</p>
-        <div class="p-price">$23,799<span>MXN</span></div>
-        <ul class="p-features">
-            <li><i class="fas fa-plus-circle"></i> Todo lo mencionado en el paquete Vigilante</li>
-            <li><i class="fas fa-check"></i> Instalación completa de sistema de videovigilancia</li>
-            <li><i class="fas fa-check"></i> 4 cámaras Dahua incluidas</li>
-            <li><i class="fas fa-check"></i> Monitor y Accesorios</li>
-            <li><i class="fas fa-check"></i> Servicio especializado de un técnico</li>
-        </ul>
-        <a href="pago.html?plan=Comando" class="p-btn">Adquirir Plan</a>
-    </div>
-</div>
-        </div>
-    </section>
-    <section id="equipo" class="section reveal">
-    <div class="container">
-        <h2 class="section-title">Founding Partners</h2>
-        <div class="team-grid">
-            <div class="team-card glass-box">
-                <div class="card-status current-status">ENGINEER</div>
-                <div class="user-icon"><i class="fas fa-user-shield"></i></div>
-                <h3>José María Castilla Balderas</h3>
-                <p>Project Manager | Especialista en Integración</p>
-            </div>
-
-            <div class="team-card glass-box">
-                <div class="card-status current-status">ENGINEER</div>
-                <div class="user-icon"><i class="fas fa-user-gear"></i></div>
-                <h3>Marco Antonio Rivera Del Angel</h3>
-                <p>Co-Fundador | Arquitectura de Sistemas</p>
-            </div>
-
-            <div class="team-card glass-box">
-                <div class="card-status current-status">ENGINEER</div>
-                <div class="user-icon"><i class="fas fa-user-check"></i></div>
-                <h3>Victor Hugo Nieto Morales</h3>
-                <p>Co-Fundador | Desarrollo de IA</p>
-            </div>
-
-            <div class="team-card glass-box">
-                <div class="card-status current-status">ENGINEER</div>
-                <div class="user-icon"><i class="fas fa-user-check"></i></div>
-                <h3>Juan Carlos Fierro Camarillo</h3>
-                <p>Co-Fundador | Infraestructura Técnica</p>
-            </div>
-
-            <div class="team-card glass-box">
-                <div class="card-status current-status">ENGINEER</div>
-                <div class="user-icon"><i class="fas fa-user-lock"></i></div>
-                <h3>Martha Alejandra Brenes Esparragoza</h3>
-                <p>Co-Fundadora | Seguridad Industrial</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-    <footer class="main-footer reveal">
-        <div class="footer-container">
-            <div class="footer-column branding">
-                <div class="brand">CENTINEL<span>AI</span></div>
-                <p class="footer-description">Líderes en vigilancia autónoma. Protegemos lo más valioso de su industria: su gente.</p>
-                <p class="footer-slogan">VISIÓN TOTAL, CERO RIESGO</p>
-            </div>
-            <div class="footer-column contact">
-                <h3>Contáctanos</h3>
-                <p><i class="fas fa-envelope"></i> centinelaprt@gmail.com</p>
-                <p><i class="fas fa-phone"></i> +52 220 468 9180</p>
-                <p><i class="fas fa-map-marker-alt"></i> Tehuacán, Puebla, México</p>
-            </div>
-            <div class="footer-column social">
-                <h3>Síguenos</h3>
-                <div class="social-icons">
-                    <a href="https://wa.me/522204689180" target="_blank"><i class="fab fa-whatsapp"></i></a>
-                    <a href="https://www.facebook.com/profile.php?id=61573024825916" target="_blank"><i class="fab fa-facebook-f"></i></a>
-                    <a href="https://www.instagram.com/centinelaimx" target="_blank"><i class="fab fa-instagram"></i></a>
-                    <a href="https://www.tiktok.com/@centinelai.mx" target="_blank"><i class="fab fa-tiktok"></i></a>
+                <div class="text-box glass-box p-card pro">
+                    <div class="badge">Nivel Comando</div>
+                    <h3>PAQUETE COMANDO</h3>
+                    <p class="p-desc">Sistema Integral Llave en Mano</p>
+                    <div class="p-price">$23,799<span>MXN</span></div>
+                    <ul class="p-features">
+                        <li><i class="fas fa-plus-circle"></i> Todo lo mencionado en el paquete Vigilante</li>
+                        <li><i class="fas fa-check"></i> Instalación completa de sistema de videovigilancia</li>
+                        <li><i class="fas fa-check"></i> 4 cámaras Dahua incluidas</li>
+                        <li><i class="fas fa-check"></i> Monitor y Accesorios</li>
+                        <li><i class="fas fa-check"></i> Servicio especializado de un técnico</li>
+                    </ul>
+                    <a href="index.html?ruta=pago&plan=Comando" class="p-btn">Adquirir Plan</a>
                 </div>
             </div>
         </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Centinela AI. Tehuacán, Puebla. | <a href="admin.html" class="admin-footer-link"><i class="fas fa-lock"></i> Panel Admin</a></p>
-            <p class="dev-credits">Desarrollado por: Jose Maria Castilla Balderas, Marco Antonio Rivera Del Angel, Victor Hugo Nieto Morales, Juan Carlos Fierro Camarillo y Martha Alejandra Brenes Esparragoza.</p>
+    </section>
+
+    <section id="equipo" class="section reveal">
+        <div class="container">
+            <h2 class="section-title">Founding Partners</h2>
+            <div class="team-grid">
+                <div class="team-card glass-box">
+                    <div class="card-status current-status">ENGINEER</div>
+                    <div class="user-icon"><i class="fas fa-user-shield"></i></div>
+                    <h3>José María Castilla Balderas</h3>
+                    <p>Project Manager | Especialista en Integración</p>
+                </div>
+
+                <div class="team-card glass-box">
+                    <div class="card-status current-status">ENGINEER</div>
+                    <div class="user-icon"><i class="fas fa-user-gear"></i></div>
+                    <h3>Marco Antonio Rivera Del Angel</h3>
+                    <p>Co-Fundador | Arquitectura de Sistemas</p>
+                </div>
+
+                <div class="team-card glass-box">
+                    <div class="card-status current-status">ENGINEER</div>
+                    <div class="user-icon"><i class="fas fa-user-check"></i></div>
+                    <h3>Victor Hugo Nieto Morales</h3>
+                    <p>Co-Fundador | Desarrollo de IA</p>
+                </div>
+
+                <div class="team-card glass-box">
+                    <div class="card-status current-status">ENGINEER</div>
+                    <div class="user-icon"><i class="fas fa-user-check"></i></div>
+                    <h3>Juan Carlos Fierro Camarillo</h3>
+                    <p>Co-Fundador | Infraestructura Técnica</p>
+                </div>
+
+                <div class="team-card glass-box">
+                    <div class="card-status current-status">ENGINEER</div>
+                    <div class="user-icon"><i class="fas fa-user-lock"></i></div>
+                    <h3>Martha Alejandra Brenes Esparragoza</h3>
+                    <p>Co-Fundadora | Seguridad Industrial</p>
+                </div>
+            </div>
         </div>
-    </footer>
+    </section>
 
-    <script>
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) entry.target.classList.add('active');
-            });
-        }, { threshold: 0.1 });
-        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-    </script>
+    <!-- Plantilla reutilizable: Pie de página con año dinámico -->
+    <div id="app-footer"></div>
 
+    <!-- Dependencias externas (Partículas + SDK Supabase) -->
     <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-
-<script>
-  particlesJS("particles-js", {
-    "particles": {
-      "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
-      "color": { "value": "#00f2ff" },
-      "shape": { "type": "circle" },
-      "opacity": { "value": 0.5, "random": false },
-      "size": { "value": 3, "random": true },
-      "line_linked": { "enable": true, "distance": 150, "color": "#00f2ff", "opacity": 0.4, "width": 1 },
-      "move": { "enable": true, "speed": 2, "direction": "none", "random": false, "straight": false, "out_mode": "out", "bounce": false }
-    },
-    "interactivity": {
-      "detect_on": "canvas",
-      "events": {
-        "onhover": { "enable": true, "mode": "grab" },
-        "onclick": { "enable": true, "mode": "push" },
-        "resize": true
-      },
-      "modes": {
-        "grab": { "distance": 140, "line_linked": { "opacity": 1 } },
-        "push": { "particles_nb": 4 }
-      }
-    },
-    "retina_detect": true
-  });
-</script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js"></script>
-<script>
-    (async function sincronizarPlanesDesdeBD() {
-        if (!window.CentinelaDB || !window.CentinelaDB.isConfigured()) return;
-        try {
-            const planes = await window.CentinelaDB.getPlanes();
-            if (!planes.length) return;
-            const wrapper = document.getElementById('pricing-wrapper');
-            if (!wrapper) return;
-
-            const esc = (str) => String(str ?? '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;');
-
-            wrapper.innerHTML = planes.map((plan) => {
-                const precio = Number(plan.precio_mxn).toLocaleString('es-MX', {
-                    minimumFractionDigits: 0,
-                    maximumFractionDigits: 2
-                });
-                const features = Array.isArray(plan.caracteristicas) ? plan.caracteristicas : [];
-                const featuresHtml = features.map((f, idx) => {
-                    const icon = plan.destacado && idx === 0 ? 'fa-plus-circle' : 'fa-check';
-                    return `<li><i class="fas ${icon}"></i> ${esc(f)}</li>`;
-                }).join('');
-
-                return `
-                    <div class="text-box glass-box p-card${plan.destacado ? ' pro' : ''}">
-                        ${plan.badge ? `<div class="badge">${esc(plan.badge)}</div>` : ''}
-                        <h3>${esc(plan.nombre)}</h3>
-                        <p class="p-desc">${esc(plan.subtitulo)}</p>
-                        <div class="p-price">$${precio}<span>MXN</span></div>
-                        <ul class="p-features">${featuresHtml}</ul>
-                        <a href="pago.html?plan=${encodeURIComponent(plan.slug)}" class="p-btn">Adquirir Plan</a>
-                    </div>
-                `;
-            }).join('');
-        } catch (err) {
-            console.warn('Mostrando planes estáticos por defecto:', err.message);
-        }
-    })();
-</script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Punto de entrada modular: Front Controller + InicioController -->
+    <script type="module" src="index.js"></script>
 </body>
 </html>

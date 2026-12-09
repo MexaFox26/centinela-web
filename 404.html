@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Ruta No Encontrada | Centinela AI</title>
+    <link rel="icon" type="image/png" href="Logo Centinela.PNG">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="error-404-page">
+    <div class="radar-bg"></div>
+    <div class="scan-line-global"></div>
+    <div class="overlay-grid"></div>
+
+    <!-- Plantilla reutilizable: Encabezado -->
+    <div id="app-header"></div>
+
+    <main class="error-404-container">
+        <section class="glass-box highlight-border error-404-card">
+            <div class="error-404-icon">
+                <i class="fas fa-satellite-dish"></i>
+            </div>
+            <p class="error-404-tag">SEÑAL PERDIDA // ERROR DE RUTA</p>
+            <h1 class="error-404-code glitch-text">404</h1>
+            <h2 class="error-404-title">Página o Ruta No Encontrada</h2>
+            <p class="error-404-desc">
+                El recurso solicitado no existe dentro del perímetro de <strong>Centinela AI</strong>.
+            </p>
+            <p id="ruta-intentada" class="error-404-path mono"></p>
+
+            <div class="error-404-actions">
+                <a href="index.html?ruta=inicio" class="p-btn">
+                    <i class="fas fa-house"></i> Volver al Inicio
+                </a>
+                <a href="index.html?ruta=cotizar" class="admin-btn-secondary error-404-sec-btn">
+                    <i class="fas fa-file-signature"></i> Solicitar Cotización
+                </a>
+                <a href="index.html?ruta=admin" class="admin-btn-secondary error-404-sec-btn">
+                    <i class="fas fa-lock"></i> Panel Admin
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Plantilla reutilizable: Pie de página -->
+    <div id="app-footer"></div>
+
+    <script type="module">
+        import { renderizarEncabezado } from './vistas/plantilla/encabezado.js';
+        import { renderizarPie } from './vistas/plantilla/pie.js';
+        import { e } from './utils/seguridad.js';
+
+        // Inyectar encabezado y pie reutilizables
+        renderizarEncabezado({ paginaActual: '404' });
+        renderizarPie();
+
+        // Mostrar la ruta solicitada escapada de forma segura contra XSS mediante e()
+        const params = new URLSearchParams(window.location.search);
+        const rutaParam = params.get('ruta');
+        const destinoMostrado = rutaParam
+            ? `?ruta=${rutaParam}`
+            : window.location.pathname;
+
+        const elRuta = document.getElementById('ruta-intentada');
+        if (elRuta) {
+            elRuta.innerHTML = `Recurso consultado: <span>${e(destinoMostrado)}</span>`;
+        }
+    </script>
+</body>
+</html>

@@ -14,63 +14,67 @@
     <div class="glow-bg"></div>
     <div class="overlay-grid"></div>
 
-    <!-- PANTALLA DE LOGIN -->
+    <!-- Plantilla reutilizable: Encabezado + Navegación -->
+    <div id="app-header"></div>
+
+    <!-- PANTALLA DE INICIO DE SESIÓN (protege el acceso al panel) -->
     <main id="login-view" class="admin-auth-wrapper">
         <div class="glass-box admin-login-card highlight-border">
             <div class="brand" style="text-align: center; margin-bottom: 10px;">CENTINEL<span>AI</span></div>
             <h1 class="admin-title">Centro de Comando</h1>
-            <p class="form-subtitle">Acceso exclusivo para administradores</p>
+            <p class="form-subtitle">Acceso exclusivo para administradores autenticados</p>
 
             <div id="config-warning" class="form-status warning" hidden>
                 <i class="fas fa-exclamation-triangle"></i>
-                Aún no has configurado Supabase. Abre <code>supabase-config.js</code>, pega tu <strong>SUPABASE_URL</strong> y <strong>SUPABASE_ANON_KEY</strong>, y sigue los pasos en <code>SUPABASE_SETUP.md</code>.
+                Aún no has configurado Supabase. Abre <code>config/Conexion.js</code> y agrega tus credenciales públicas.
             </div>
 
             <div id="login-status" class="form-status" hidden></div>
 
-            <form id="admin-login-form">
+            <form id="admin-login-form" novalidate>
                 <div class="input-group">
                     <label for="admin-email"><i class="fas fa-envelope"></i> Correo Administrador</label>
-                    <input type="email" id="admin-email" placeholder="centinelaprt@gmail.com" required>
+                    <input type="email" id="admin-email" name="email" placeholder="centinelaprt@gmail.com">
+                    <span class="error" id="error-admin-email"></span>
                 </div>
                 <div class="input-group">
                     <label for="admin-password"><i class="fas fa-key"></i> Contraseña</label>
-                    <input type="password" id="admin-password" placeholder="••••••••••••" required>
+                    <input type="password" id="admin-password" name="password" placeholder="••••••••••••">
+                    <span class="error" id="error-admin-password"></span>
                 </div>
                 <button type="submit" id="login-submit-btn" class="p-btn submit-btn">
                     INICIAR SESIÓN <i class="fas fa-right-to-bracket"></i>
                 </button>
             </form>
 
-            <a href="index.html" class="back-link">← Volver al sitio público</a>
+            <a href="index.html?ruta=inicio" class="back-link">← Volver al sitio público</a>
         </div>
     </main>
 
-    <!-- DASHBOARD ADMINISTRATIVO -->
+    <!-- DASHBOARD ADMINISTRATIVO (visible solo con sesión admin verificada) -->
     <div id="dashboard-view" class="admin-shell" hidden>
-        <header class="admin-topbar">
+        <div class="admin-topbar">
             <div class="admin-topbar-left">
-                <div class="brand">CENTINEL<span>AI</span></div>
-                <span class="admin-badge">ADMIN CONSOLE</span>
+                <span class="admin-badge"><i class="fas fa-shield-halved"></i> ADMIN CONSOLE</span>
+                <span id="admin-user-email" class="admin-user-label"></span>
             </div>
             <div class="admin-topbar-right">
-                <span id="admin-user-email" class="admin-user-label"></span>
-                <button id="refresh-all-btn" class="admin-btn-secondary" title="Actualizar datos">
+                <button id="refresh-all-btn" type="button" class="admin-btn-secondary" title="Actualizar datos">
                     <i class="fas fa-rotate"></i> Actualizar
                 </button>
-                <a href="index.html" class="admin-btn-secondary">
+                <a href="index.html?ruta=inicio" class="admin-btn-secondary">
                     <i class="fas fa-globe"></i> Sitio Web
                 </a>
-                <button id="logout-btn" class="admin-btn-danger">
-                    <i class="fas fa-right-from-bracket"></i> Salir
+                <button id="logout-btn" type="button" class="admin-btn-danger">
+                    <i class="fas fa-right-from-bracket"></i> Cerrar Sesión
                 </button>
             </div>
-        </header>
+        </div>
 
         <div class="admin-content">
             <div id="dashboard-status" class="form-status" hidden></div>
 
-            <!-- KPIs -->
+            <!-- KPIs GLOBALES -->
             <section class="admin-kpi-grid">
                 <div class="glass-box admin-kpi-card">
                     <div class="kpi-icon"><i class="fas fa-file-signature"></i></div>
@@ -86,7 +90,7 @@
                     <div>
                         <span class="kpi-label">Pedidos</span>
                         <strong id="kpi-pedidos" class="kpi-value">0</strong>
-                        <small id="kpi-ingresos" class="kpi-sub">$0 MXN confirmados</small>
+                        <small id="kpi-ingresos" class="kpi-sub">$0 MXN</small>
                     </div>
                 </div>
 
@@ -101,31 +105,48 @@
             </section>
 
             <!-- TABS -->
-            <nav class="admin-tabs">
-                <button class="admin-tab active" data-tab="cotizaciones">
+            <nav class="admin-tabs" aria-label="Secciones administrativas">
+                <button type="button" class="admin-tab active" data-tab="cotizaciones">
                     <i class="fas fa-file-signature"></i> Cotizaciones
                 </button>
-                <button class="admin-tab" data-tab="pedidos">
+                <button type="button" class="admin-tab" data-tab="pedidos">
                     <i class="fas fa-credit-card"></i> Pedidos
                 </button>
-                <button class="admin-tab" data-tab="clientes">
+                <button type="button" class="admin-tab" data-tab="clientes">
                     <i class="fas fa-building"></i> Clientes
                 </button>
             </nav>
+
+            <!-- BARRA DE FILTROS GET (?estado=...) Y BUSCADOR GET (?q=...) -->
+            <section class="glass-box admin-toolbar">
+                <div class="toolbar-filters">
+                    <span class="toolbar-label"><i class="fas fa-filter"></i> Filtrar por estado (GET):</span>
+                    <div id="status-filter-bar" class="filter-pills"></div>
+                </div>
+
+                <form method="GET" action="admin.html" class="admin-search-form" role="search">
+                    <input type="hidden" name="tab" id="search-tab-input" value="cotizaciones">
+                    <input type="hidden" name="estado" id="search-estado-input" value="">
+                    <div class="search-input-wrap">
+                        <i class="fas fa-magnifying-glass"></i>
+                        <input type="search" name="q" id="search-q-input" placeholder="Buscar por nombre, empresa, RFC, folio...">
+                    </div>
+                    <button type="submit" class="admin-btn-primary">
+                        <i class="fas fa-search"></i> Buscar
+                    </button>
+                    <a href="admin.html" id="clear-filters-link" class="admin-btn-secondary" hidden>
+                        <i class="fas fa-xmark"></i> Limpiar
+                    </a>
+                </form>
+            </section>
+
+            <!-- CONTADORES DINÁMICOS CON MENSAJES CONDICIONALES DE ALERTA -->
+            <div id="dynamic-counter-banner" class="admin-alert-banner alerta-info"></div>
 
             <!-- TAB: COTIZACIONES -->
             <section id="tab-cotizaciones" class="admin-panel glass-box">
                 <div class="panel-header">
                     <h2>Solicitudes de Cotización</h2>
-                    <div class="panel-actions">
-                        <select id="filtro-cotizaciones" class="admin-select">
-                            <option value="todos">Todos los estados</option>
-                            <option value="pendiente">Pendiente</option>
-                            <option value="contactado">Contactado</option>
-                            <option value="cerrado">Cerrado</option>
-                            <option value="descartado">Descartado</option>
-                        </select>
-                    </div>
                 </div>
                 <div class="table-responsive">
                     <table class="admin-table">
@@ -151,14 +172,6 @@
             <section id="tab-pedidos" class="admin-panel glass-box" hidden>
                 <div class="panel-header">
                     <h2>Órdenes de Adquisición</h2>
-                    <div class="panel-actions">
-                        <select id="filtro-pedidos" class="admin-select">
-                            <option value="todos">Todos los estados</option>
-                            <option value="pendiente">Pendiente</option>
-                            <option value="confirmado">Confirmado</option>
-                            <option value="cancelado">Cancelado</option>
-                        </select>
-                    </div>
                 </div>
                 <div class="table-responsive">
                     <table class="admin-table">
@@ -185,32 +198,32 @@
             <section id="tab-clientes" class="admin-panel glass-box" hidden>
                 <div class="panel-header">
                     <h2>Clientes Industriales</h2>
-                    <button id="toggle-cliente-form-btn" class="admin-btn-primary">
+                    <button type="button" id="toggle-cliente-form-btn" class="admin-btn-primary">
                         <i class="fas fa-plus"></i> Nuevo Cliente
                     </button>
                 </div>
 
-                <form id="nuevo-cliente-form" class="admin-inline-form" hidden>
+                <form id="nuevo-cliente-form" class="admin-inline-form" novalidate hidden>
                     <div class="admin-form-grid">
                         <div class="input-group">
-                            <label for="cli-razon">Razón Social</label>
-                            <input type="text" id="cli-razon" placeholder="Empresa S.A. de C.V." required>
+                            <label for="cli-razon">Razón Social *</label>
+                            <input type="text" id="cli-razon" placeholder="Empresa S.A. de C.V." maxlength="120">
                         </div>
                         <div class="input-group">
                             <label for="cli-rfc">RFC</label>
                             <input type="text" id="cli-rfc" placeholder="ABC123456XYZ" maxlength="13">
                         </div>
                         <div class="input-group">
-                            <label for="cli-contacto">Contacto</label>
-                            <input type="text" id="cli-contacto" placeholder="Ing. Responsable" required>
+                            <label for="cli-contacto">Contacto *</label>
+                            <input type="text" id="cli-contacto" placeholder="Ing. Responsable" maxlength="80">
                         </div>
                         <div class="input-group">
-                            <label for="cli-correo">Correo</label>
-                            <input type="email" id="cli-correo" placeholder="seguridad@empresa.com" required>
+                            <label for="cli-correo">Correo *</label>
+                            <input type="email" id="cli-correo" placeholder="seguridad@empresa.com" maxlength="120">
                         </div>
                         <div class="input-group">
                             <label for="cli-telefono">Teléfono</label>
-                            <input type="tel" id="cli-telefono" placeholder="+52 220 000 0000">
+                            <input type="tel" id="cli-telefono" placeholder="+52 220 000 0000" maxlength="20">
                         </div>
                         <div class="input-group">
                             <label for="cli-plan">Plan Activo</label>
@@ -221,7 +234,7 @@
                         </div>
                         <div class="input-group">
                             <label for="cli-camaras">Cámaras Autorizadas</label>
-                            <input type="number" id="cli-camaras" value="4" min="1" required>
+                            <input type="number" id="cli-camaras" value="4" min="1" max="500">
                         </div>
                     </div>
                     <button type="submit" class="admin-btn-primary">
@@ -251,394 +264,33 @@
         </div>
     </div>
 
+    <!-- MODAL DE EDICIÓN DE REGISTROS (CRUD - UPDATE vía DAO) -->
+    <div id="edit-modal" class="admin-modal-overlay" hidden>
+        <div class="glass-box highlight-border admin-modal-card">
+            <div class="admin-modal-header">
+                <h3 id="edit-modal-title">Editar Registro</h3>
+                <button type="button" id="close-edit-modal" class="icon-btn" aria-label="Cerrar">
+                    <i class="fas fa-xmark"></i>
+                </button>
+            </div>
+            <div id="edit-modal-error" class="form-status error" hidden></div>
+            <form id="edit-modal-form" novalidate>
+                <div id="edit-modal-fields"></div>
+                <div class="admin-modal-actions">
+                    <button type="button" id="cancel-edit-modal" class="admin-btn-secondary">Cancelar</button>
+                    <button type="submit" class="admin-btn-primary">
+                        <i class="fas fa-floppy-disk"></i> Guardar Cambios
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Plantilla reutilizable: Pie de página con año dinámico -->
+    <div id="app-footer"></div>
+
+    <!-- SDK de Supabase + Controlador MVC del Panel Admin -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="supabase-config.js"></script>
-    <script>
-        const loginView = document.getElementById('login-view');
-        const dashboardView = document.getElementById('dashboard-view');
-        const configWarning = document.getElementById('config-warning');
-        const loginStatus = document.getElementById('login-status');
-        const dashboardStatus = document.getElementById('dashboard-status');
-        const adminUserEmail = document.getElementById('admin-user-email');
-
-        let cacheCotizaciones = [];
-        let cachePedidos = [];
-        let cacheClientes = [];
-
-        function esc(value) {
-            return String(value ?? '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
-
-        function fmtFecha(iso) {
-            if (!iso) return '—';
-            return new Date(iso).toLocaleString('es-MX', {
-                day: '2-digit',
-                month: 'short',
-                year: 'numeric',
-                hour: '2-digit',
-                minute: '2-digit'
-            });
-        }
-
-        function fmtMXN(monto) {
-            return '$' + Number(monto || 0).toLocaleString('es-MX', {
-                minimumFractionDigits: 0,
-                maximumFractionDigits: 2
-            }) + ' MXN';
-        }
-
-        function showStatus(el, tipo, msg) {
-            el.className = `form-status ${tipo}`;
-            el.innerHTML = msg;
-            el.hidden = false;
-        }
-
-        function renderKPIs() {
-            const pendCot = cacheCotizaciones.filter((c) => c.estado === 'pendiente').length;
-            const ingresosConfirmados = cachePedidos
-                .filter((p) => p.estado_pago === 'confirmado')
-                .reduce((sum, p) => sum + Number(p.monto_mxn || 0), 0);
-            const clientesActivos = cacheClientes.filter((c) => c.estado === 'activo').length;
-
-            document.getElementById('kpi-cotizaciones').textContent = cacheCotizaciones.length;
-            document.getElementById('kpi-cotizaciones-pend').textContent = `${pendCot} pendientes`;
-            document.getElementById('kpi-pedidos').textContent = cachePedidos.length;
-            document.getElementById('kpi-ingresos').textContent = `${fmtMXN(ingresosConfirmados)} confirmados`;
-            document.getElementById('kpi-clientes').textContent = cacheClientes.length;
-            document.getElementById('kpi-clientes-activos').textContent = `${clientesActivos} activos`;
-        }
-
-        function renderCotizaciones() {
-            const filtro = document.getElementById('filtro-cotizaciones').value;
-            const rows = filtro === 'todos'
-                ? cacheCotizaciones
-                : cacheCotizaciones.filter((c) => c.estado === filtro);
-
-            const tbody = document.getElementById('tbody-cotizaciones');
-            if (!rows.length) {
-                tbody.innerHTML = '<tr><td colspan="7" class="empty-cell">No hay cotizaciones registradas.</td></tr>';
-                return;
-            }
-
-            tbody.innerHTML = rows.map((c) => {
-                const telLimpio = (c.telefono || '').replace(/[^\d]/g, '');
-                const waBtn = telLimpio
-                    ? `<a href="https://wa.me/${telLimpio}?text=${encodeURIComponent(`Hola ${c.nombre}, te contactamos de Centinela AI respecto a tu cotización del plan ${c.plan}.`)}" target="_blank" class="icon-btn wa" title="Responder por WhatsApp"><i class="fab fa-whatsapp"></i></a>`
-                    : '';
-
-                return `
-                    <tr>
-                        <td>${esc(fmtFecha(c.created_at))}</td>
-                        <td>
-                            <strong>${esc(c.nombre)}</strong><br>
-                            <small>${esc(c.correo || 'Sin correo')}</small><br>
-                            <small>${esc(c.telefono || '')}</small>
-                        </td>
-                        <td>${esc(c.empresa)}</td>
-                        <td><span class="pill pill-cyan">${esc(c.plan)}</span></td>
-                        <td class="msg-cell">${esc(c.mensaje || '—')}</td>
-                        <td>
-                            <select class="admin-select-sm" data-cot-id="${esc(c.id)}">
-                                ${['pendiente', 'contactado', 'cerrado', 'descartado'].map((st) =>
-                                    `<option value="${st}" ${c.estado === st ? 'selected' : ''}>${st}</option>`
-                                ).join('')}
-                            </select>
-                        </td>
-                        <td class="actions-cell">
-                            ${waBtn}
-                            <button class="icon-btn del" data-del-cot="${esc(c.id)}" title="Eliminar"><i class="fas fa-trash"></i></button>
-                        </td>
-                    </tr>
-                `;
-            }).join('');
-        }
-
-        function renderPedidos() {
-            const filtro = document.getElementById('filtro-pedidos').value;
-            const rows = filtro === 'todos'
-                ? cachePedidos
-                : cachePedidos.filter((p) => p.estado_pago === filtro);
-
-            const tbody = document.getElementById('tbody-pedidos');
-            if (!rows.length) {
-                tbody.innerHTML = '<tr><td colspan="8" class="empty-cell">No hay pedidos registrados.</td></tr>';
-                return;
-            }
-
-            tbody.innerHTML = rows.map((p) => `
-                <tr>
-                    <td>
-                        <strong class="mono">${esc(p.folio)}</strong><br>
-                        <small>${esc(fmtFecha(p.created_at))}</small>
-                    </td>
-                    <td>
-                        <strong>${esc(p.razon_social)}</strong><br>
-                        <small class="mono">RFC: ${esc(p.rfc)}</small>
-                    </td>
-                    <td>
-                        <small>${esc(p.correo)}</small><br>
-                        <small>${esc(p.telefono || '')}</small>
-                    </td>
-                    <td><span class="pill pill-cyan">${esc(p.plan_nombre)}</span></td>
-                    <td><strong>${esc(fmtMXN(p.monto_mxn))}</strong></td>
-                    <td class="mono">${p.ultimos_4_digitos ? `•••• ${esc(p.ultimos_4_digitos)}` : '—'}</td>
-                    <td>
-                        <select class="admin-select-sm" data-ped-id="${esc(p.id)}">
-                            ${['pendiente', 'confirmado', 'cancelado'].map((st) =>
-                                `<option value="${st}" ${p.estado_pago === st ? 'selected' : ''}>${st}</option>`
-                            ).join('')}
-                        </select>
-                    </td>
-                    <td class="actions-cell">
-                        <button class="icon-btn del" data-del-ped="${esc(p.id)}" title="Eliminar"><i class="fas fa-trash"></i></button>
-                    </td>
-                </tr>
-            `).join('');
-        }
-
-        function renderClientes() {
-            const tbody = document.getElementById('tbody-clientes');
-            if (!cacheClientes.length) {
-                tbody.innerHTML = '<tr><td colspan="7" class="empty-cell">No hay clientes dados de alta.</td></tr>';
-                return;
-            }
-
-            tbody.innerHTML = cacheClientes.map((c) => `
-                <tr>
-                    <td>
-                        <strong>${esc(c.razon_social)}</strong><br>
-                        <small class="mono">${esc(c.rfc || 'Sin RFC')}</small>
-                    </td>
-                    <td>
-                        <strong>${esc(c.contacto_nombre)}</strong><br>
-                        <small>${esc(c.correo)}</small><br>
-                        <small>${esc(c.telefono || '')}</small>
-                    </td>
-                    <td><span class="pill pill-cyan">${esc(c.plan_activo)}</span></td>
-                    <td>${esc(c.camaras_autorizadas)}</td>
-                    <td><span class="pill ${c.estado === 'activo' ? 'pill-green' : 'pill-warn'}">${esc(c.estado)}</span></td>
-                    <td>${esc(fmtFecha(c.created_at))}</td>
-                    <td class="actions-cell">
-                        <button class="icon-btn del" data-del-cli="${esc(c.id)}" title="Eliminar"><i class="fas fa-trash"></i></button>
-                    </td>
-                </tr>
-            `).join('');
-        }
-
-        async function cargarTodo() {
-            dashboardStatus.hidden = true;
-            try {
-                const [cotizaciones, pedidos, clientes] = await Promise.all([
-                    window.CentinelaDB.listarCotizaciones(),
-                    window.CentinelaDB.listarPedidos(),
-                    window.CentinelaDB.listarClientes()
-                ]);
-                cacheCotizaciones = cotizaciones;
-                cachePedidos = pedidos;
-                cacheClientes = clientes;
-
-                renderKPIs();
-                renderCotizaciones();
-                renderPedidos();
-                renderClientes();
-            } catch (err) {
-                console.error(err);
-                showStatus(dashboardStatus, 'error', `<i class="fas fa-times-circle"></i> Error al cargar datos: ${esc(err.message)}`);
-            }
-        }
-
-        async function verificarSesion() {
-            if (!window.CentinelaDB || !window.CentinelaDB.isConfigured()) {
-                configWarning.hidden = false;
-                loginView.hidden = false;
-                dashboardView.hidden = true;
-                return;
-            }
-
-            try {
-                const session = await window.CentinelaDB.getSession();
-                if (!session) {
-                    loginView.hidden = false;
-                    dashboardView.hidden = true;
-                    return;
-                }
-
-                const perfil = await window.CentinelaDB.getPerfilActual();
-                if (!perfil || perfil.rol !== 'admin') {
-                    await window.CentinelaDB.signOut();
-                    loginView.hidden = false;
-                    dashboardView.hidden = true;
-                    showStatus(
-                        loginStatus,
-                        'error',
-                        '<i class="fas fa-ban"></i> Esta cuenta no tiene rol <strong>admin</strong> en la tabla <code>perfiles</code>. Asigna el rol desde el SQL Editor de Supabase.'
-                    );
-                    return;
-                }
-
-                adminUserEmail.textContent = session.user.email;
-                loginView.hidden = true;
-                dashboardView.hidden = false;
-                await cargarTodo();
-            } catch (err) {
-                console.error(err);
-                loginView.hidden = false;
-                dashboardView.hidden = true;
-                showStatus(loginStatus, 'error', `<i class="fas fa-times-circle"></i> ${esc(err.message)}`);
-            }
-        }
-
-        // Login submit
-        document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            loginStatus.hidden = true;
-
-            if (!window.CentinelaDB || !window.CentinelaDB.isConfigured()) {
-                configWarning.hidden = false;
-                return;
-            }
-
-            const email = document.getElementById('admin-email').value.trim();
-            const password = document.getElementById('admin-password').value;
-            const btn = document.getElementById('login-submit-btn');
-            const orig = btn.innerHTML;
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> VALIDANDO...';
-
-            try {
-                await window.CentinelaDB.signIn(email, password);
-                await verificarSesion();
-            } catch (err) {
-                showStatus(loginStatus, 'error', `<i class="fas fa-times-circle"></i> Credenciales inválidas: ${esc(err.message)}`);
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = orig;
-            }
-        });
-
-        // Logout & Refresh
-        document.getElementById('logout-btn').addEventListener('click', async () => {
-            await window.CentinelaDB.signOut();
-            loginView.hidden = false;
-            dashboardView.hidden = true;
-        });
-
-        document.getElementById('refresh-all-btn').addEventListener('click', cargarTodo);
-
-        // Tabs navigation
-        document.querySelectorAll('.admin-tab').forEach((tabBtn) => {
-            tabBtn.addEventListener('click', () => {
-                document.querySelectorAll('.admin-tab').forEach((b) => b.classList.remove('active'));
-                document.querySelectorAll('.admin-panel').forEach((p) => (p.hidden = true));
-                tabBtn.classList.add('active');
-                document.getElementById(`tab-${tabBtn.dataset.tab}`).hidden = false;
-            });
-        });
-
-        // Filtros
-        document.getElementById('filtro-cotizaciones').addEventListener('change', renderCotizaciones);
-        document.getElementById('filtro-pedidos').addEventListener('change', renderPedidos);
-
-        // Delegación de eventos en tablas
-        document.getElementById('tbody-cotizaciones').addEventListener('change', async (e) => {
-            const id = e.target.dataset.cotId;
-            if (!id) return;
-            try {
-                await window.CentinelaDB.actualizarEstadoCotizacion(id, e.target.value);
-                const item = cacheCotizaciones.find((c) => c.id === id);
-                if (item) item.estado = e.target.value;
-                renderKPIs();
-            } catch (err) {
-                showStatus(dashboardStatus, 'error', `Error al actualizar estado: ${esc(err.message)}`);
-            }
-        });
-
-        document.getElementById('tbody-cotizaciones').addEventListener('click', async (e) => {
-            const btn = e.target.closest('[data-del-cot]');
-            if (!btn || !confirm('¿Eliminar esta cotización?')) return;
-            try {
-                await window.CentinelaDB.eliminarCotizacion(btn.dataset.delCot);
-                cacheCotizaciones = cacheCotizaciones.filter((c) => c.id !== btn.dataset.delCot);
-                renderKPIs();
-                renderCotizaciones();
-            } catch (err) {
-                showStatus(dashboardStatus, 'error', `Error al eliminar: ${esc(err.message)}`);
-            }
-        });
-
-        document.getElementById('tbody-pedidos').addEventListener('change', async (e) => {
-            const id = e.target.dataset.pedId;
-            if (!id) return;
-            try {
-                await window.CentinelaDB.actualizarEstadoPedido(id, e.target.value);
-                const item = cachePedidos.find((p) => p.id === id);
-                if (item) item.estado_pago = e.target.value;
-                renderKPIs();
-            } catch (err) {
-                showStatus(dashboardStatus, 'error', `Error al actualizar pedido: ${esc(err.message)}`);
-            }
-        });
-
-        document.getElementById('tbody-pedidos').addEventListener('click', async (e) => {
-            const btn = e.target.closest('[data-del-ped]');
-            if (!btn || !confirm('¿Eliminar este pedido?')) return;
-            try {
-                await window.CentinelaDB.eliminarPedido(btn.dataset.delPed);
-                cachePedidos = cachePedidos.filter((p) => p.id !== btn.dataset.delPed);
-                renderKPIs();
-                renderPedidos();
-            } catch (err) {
-                showStatus(dashboardStatus, 'error', `Error al eliminar: ${esc(err.message)}`);
-            }
-        });
-
-        // Clientes: toggle form & create & delete
-        const clienteForm = document.getElementById('nuevo-cliente-form');
-        document.getElementById('toggle-cliente-form-btn').addEventListener('click', () => {
-            clienteForm.hidden = !clienteForm.hidden;
-        });
-
-        clienteForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            try {
-                const nuevo = await window.CentinelaDB.crearCliente({
-                    razon_social: document.getElementById('cli-razon').value.trim(),
-                    rfc: document.getElementById('cli-rfc').value.trim().toUpperCase() || null,
-                    contacto_nombre: document.getElementById('cli-contacto').value.trim(),
-                    correo: document.getElementById('cli-correo').value.trim(),
-                    telefono: document.getElementById('cli-telefono').value.trim() || null,
-                    plan_activo: document.getElementById('cli-plan').value,
-                    camaras_autorizadas: Number(document.getElementById('cli-camaras').value) || 4
-                });
-                cacheClientes.unshift(nuevo);
-                clienteForm.reset();
-                clienteForm.hidden = true;
-                renderKPIs();
-                renderClientes();
-            } catch (err) {
-                showStatus(dashboardStatus, 'error', `Error al guardar cliente: ${esc(err.message)}`);
-            }
-        });
-
-        document.getElementById('tbody-clientes').addEventListener('click', async (e) => {
-            const btn = e.target.closest('[data-del-cli]');
-            if (!btn || !confirm('¿Eliminar este cliente?')) return;
-            try {
-                await window.CentinelaDB.eliminarCliente(btn.dataset.delCli);
-                cacheClientes = cacheClientes.filter((c) => c.id !== btn.dataset.delCli);
-                renderKPIs();
-                renderClientes();
-            } catch (err) {
-                showStatus(dashboardStatus, 'error', `Error al eliminar: ${esc(err.message)}`);
-            }
-        });
-
-        verificarSesion();
-    </script>
+    <script type="module" src="controladores/AdminController.js"></script>
 </body>
 </html>
